@@ -523,3 +523,22 @@ Files:
 - Don't wire Squat Coach or Daily Routine into `shared.js`'s session-engine contract (`currentDay()`/`nextSession()`/etc.) — both are continuous camera analysis, not a phase/timer timeline, and stay outside that contract by design
 - Don't put exercise-specific numbers/checks (angle anchors, thresholds, feedback copy) into `form-coach-engine.js` — it should stay exercise-agnostic and reusable by every camera coach; that content belongs in that exercise's own `exercise-*.js`
 - Don't call `render()` again once a camera coach's live view is up (Squat Coach's one screen, or Daily Routine's entire 9-step session) — on iOS Safari, detaching a live `<video>` element from the document (which `root.innerHTML = ''` does) risks breaking the camera stream outright, not just a visual blip. Patch existing DOM nodes directly instead
+
+---
+
+## Usage status (2026-12-05)
+
+Chris was not using this app (AM program, Office program, Daily Routine, Squat Coach): the daily ask
+was too large and starting a camera session adds friction. The 20-minute routine was replaced by a
+grease-the-groove push-up habit that lives in the "Water and Protein Day" Claude artifact (many small
+sub-maximal sets anchored to water and protein taps), not in this repo. Full reasoning, data shapes and
+the rule for adding the next exercise: `cwinter1/water-and-protein`, `docs/gtg-pushups.md`.
+
+What this means here:
+- **No code change.** Nothing in this repo was modified for GtG, and `mf.*` keys are untouched.
+- **Daily Routine's targets are above the tested floor push-up max** (it prescribes 20 push-ups in one
+  set, then 15). Anyone reviving it should rescale to the tested max first.
+- **Do not assume daily use** when adding features. Prefer small, low-friction entry points over longer
+  sessions.
+- A future GtG page here is possible but not planned: the anchor taps happen in the artifact, so a
+  separate app would add the friction GtG is meant to remove.
